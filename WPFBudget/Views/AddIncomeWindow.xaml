@@ -1,0 +1,64 @@
+﻿<Window x:Class="WPFBudget.Views.AddIncomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPFBudget.Views"
+        xmlns:helper="clr-namespace:WPFBudget.Helpers"
+        mc:Ignorable="d"
+        Title="AddIncomeWindow" Height="310" Width="320"
+        ResizeMode="NoResize" Background="SlateBlue">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <helper:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
+    </Window.Resources>
+        
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+            <TextBlock Text="Belopp:" Width="45" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBox Text="{Binding NewIncome.Amount}" Width="200" Height="25"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,20">
+            <TextBlock Text="Kategori:" Width="45" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <ComboBox ItemsSource="{Binding Categories}"  SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"  Width="200"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,20">
+            <TextBlock Text="Notering" Width="45" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBox Text="{Binding NewIncome.Note}" Width="200" Height="25"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,20" Visibility="{Binding IsYearMode, Converter={StaticResource BoolToVisibilityConverter}}">
+            <TextBlock Text="År:" Width="45" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <ComboBox ItemsSource="{Binding Years}" Width="200" Height="25"
+                  SelectedItem="{Binding SelectedYear, Mode=TwoWay}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,20" Visibility="{Binding IsYearMode, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+            <TextBlock Text="Datum:" Width="45" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <DatePicker Width="200" Height="25"
+                SelectedDate="{Binding NewIncome.Date, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        </StackPanel>
+
+        <Button Grid.Row="4" Content="Spara inkomst"
+                Command="{Binding AddIncomeCommand}"
+                CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                
+                HorizontalAlignment="Left" Width="120" Margin="0,20,0,0"/>
+
+        <Button Grid.Row="4" Content="Avsluta"
+                Command="{Binding CloseWindowCommand}"
+                CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                
+                HorizontalAlignment="Right" Width="120" Margin="0,20,0,0"/>
+    </Grid>
+</Window>

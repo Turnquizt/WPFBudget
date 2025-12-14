@@ -1,0 +1,104 @@
+﻿<Window x:Class="WPFBudget.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPFBudget"
+        xmlns:views="clr-namespace:WPFBudget.Views"
+        xmlns:vm="clr-namespace:WPFBudget.ViewModels"
+        mc:Ignorable="d"
+        Title="Budget Planner" Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:IncomeListViewModel}">
+            <views:IncomeListView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:IncomeDetailViewModel}">
+            <views:IncomeDetailView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ExpenseListViewModel}">
+            <views:ExpenseListView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ExpenseDetailViewModel}">
+            <views:ExpenseDetailView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SummaryViewModel}">
+            <views:SummaryView/>
+        </DataTemplate>
+    </Window.Resources>
+    
+    
+        
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="100"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="auto"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Border Background="{StaticResource HeaderBgColor}" Padding="10"/>
+        <Border Grid.Column="1" Background="{StaticResource HeaderBgColor}" Padding="10"/>
+        <Border Grid.Column="2" Background="{StaticResource HeaderBgColor}" Padding="10"/>
+        <Border Grid.Row="1" Background="{StaticResource HeaderBgColor}" Padding="10"/>
+        <Border Grid.Row="2" Background="{StaticResource HeaderBgColor}" Padding="10"/>
+        <Border Grid.Row="3" Background="{StaticResource HeaderBgColor}" Padding="10"/>
+        <Border Grid.Column="1" Grid.Row="1" Background="{StaticResource HeaderBgColor}" Padding="10"/>
+        <Border Grid.Column="1" Grid.Row="2" Background="{StaticResource HeaderBgColor}" Padding="10"/>
+        <Border Grid.Column="1" Grid.Row="3" Background="{StaticResource HeaderBgColor}" Padding="10"/>
+        <Border Grid.Column="2" Grid.Row="3" Background="{StaticResource HeaderBgColor}" Padding="10"/>
+        <Border Grid.Column="2" Grid.Row="1" Background="{StaticResource HeaderBgColor}" Padding="10"/>
+        <Border Grid.Column="2" Grid.Row="2" Background="{StaticResource HeaderBgColor}" Padding="10"/>
+        
+        
+        
+        <Grid Grid.Column="0" Grid.Row="1">
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="Registrera Transaktioner" 
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Center"
+                           Margin="5" Padding="10,5"
+                           FontWeight="Bold" Foreground="White"/>
+                <Button x:Name="AddIncome" Content="Lägg till inkomst"
+                        Command="{Binding OpenAddIncomeCommand}"
+                        Margin="5" Padding="10,5"/>
+                <Button x:Name="AddExpense" Content="Lägg till utgift"
+                        Command="{Binding OpenAddExpenseCommand}"
+                        Margin="5"  Padding="10,5"/>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Column="0" Grid.Row="2">
+            <StackPanel>
+                <TextBlock Text="Prognos/Summering"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Margin="5" Padding="10,5"
+                           FontWeight="Bold" Foreground="White"/>
+                <Button x:Name="ShowForecast" Content="Månadsprognos"
+                        Command="{Binding ShowSummaryViewCommand}"
+                        Margin="5" Padding="10,5"/>
+                <Button x:Name="ShowIncomes" Content="Summering inkomster"
+                        Command="{Binding ShowIncomeViewCommand}"
+                        Margin="5" Padding="10,5"/>
+                <Button x:Name="ShowExpenses" Content="Summering utgifter"
+                        Command="{Binding ShowExpenseViewCommand}"
+                        Margin="5" Padding="10,5"/>
+
+            </StackPanel>
+        </Grid>
+            
+        <ContentControl Grid.Column="1" Grid.Row="2" Content="{Binding CurrentView}"/>
+        <Grid Grid.Column="3" Grid.Row="3">
+            <Button x:Name="ExitApp" Content="Avsluta"
+                    Command="{Binding ExitApplicationCommand}"
+                    Style="{StaticResource DangerButtonStyle}"
+                    Margin="5" Padding="10,5"
+                    Height="35"/>
+        </Grid>
+    </Grid>
+</Window>

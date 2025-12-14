@@ -1,0 +1,42 @@
+﻿<UserControl x:Class="WPFBudget.Views.IncomeDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:WPFBudget.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    
+    <Grid Margin="10" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+        <TextBlock Text="Belopp:" Grid.Row="0" Margin="0,0,10,5" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+        <TextBox Text="{Binding Income.Amount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                 Grid.Row="0" Grid.Column="1" Width="200" HorizontalAlignment="Left"/>
+
+        <TextBlock Text="Kategori:" Grid.Row="1" Margin="0,5,10,5" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+        <ComboBox ItemsSource="{Binding Categories}" SelectedItem="{Binding Income.Category}" Grid.Row="1" Grid.Column="1" Width="200" HorizontalAlignment="Left"/>
+
+        <TextBlock Text="Övrigt:" Grid.Row="2" Margin="0,5,10,5" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+        <TextBox Text="{Binding Income.Note, Mode=TwoWay}" Grid.Row="2" Grid.Column="1" Width="200" HorizontalAlignment="Left"/>
+
+        <TextBlock Text="Datum:" Grid.Row="3" Margin="0,5,10,5" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+        <DatePicker SelectedDate="{Binding Income.Date, Mode=TwoWay}" Grid.Row="3" Grid.Column="1" Width="200" HorizontalAlignment="Left"/>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="4" Grid.ColumnSpan="2" Margin="0,10,0,0">
+            <Button Content="Spara" 
+                    Command="{Binding SaveIncomeCommand}"
+                    
+                    Width="120"
+                    Margin="0,20,20,0"/>
+
+            <Button Content="Radera" 
+                    Command="{Binding DeleteIncomeCommand}"
+                    
+                    Width="120"
+                    Margin="0,20,20,0"/>
+
+            <Button Content="Avbryt" 
+                    Command="{Binding CancelCommand}"
+                    Margin="0,20,20,0"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
